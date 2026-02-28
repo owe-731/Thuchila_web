@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thuchila Lodge · Mkango Rock · Cabins · Phalombe, Malawi</title>
+  <!-- Bootstrap 5 + Icons + Fonts -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Plus Jakarta Sans', sans-serif; }
+    body { background: #faf9f6; overflow-x: hidden; }
+    .hero {
+      height: 100vh;
+      background: linear-gradient(rgba(20, 40, 20, 0.4), rgba(10, 30, 10, 0.7));
+      background-image: url(background.jpg);
+      background-position: center;
+      background-size: cover;
+      color: white;
+      display: flex;
+      align-items: center;
+      text-align: center;
+    }
+    .hero h1 { font-size: 5rem; font-weight: 700; text-shadow: 2px 2px 20px rgba(0,0,0,0.5); letter-spacing: 2px; }
+    .hero p { font-size: 1.6rem; font-weight: 300; max-width: 800px; margin: 0 auto; background: rgba(0,0,0,0.3); padding: 0.5rem 1.5rem; border-radius: 50px; }
+    .section-title { font-size: 2.8rem; font-weight: 600; color: #1e3c2c; margin-bottom: 1.5rem; position: relative; }
+    .section-title:after {
+      content: '';
+      display: block;
+      width: 80px;
+      height: 4px;
+      background: #c7a84b;
+      margin: 0.8rem 0 2rem;
+    }
+    .bg-ivory { background-color: #f5efe6; }
+    .card-glass {
+      background: rgba(255,255,255,0.7);
+      backdrop-filter: blur(8px);
+      border: none;
+      border-radius: 30px;
+      box-shadow: 0 20px 40px -10px rgba(0,40,20,0.2);
+    }
+    .testimonial-card {
+      background: white;
+      border-radius: 30px;
+      padding: 2rem;
+      box-shadow: 0 10px 30px rgba(0,20,0,0.1);
+    }
+    .carousel-item img { height: 600px; object-fit: cover; border-radius: 40px; }
+    .map-container { border-radius: 40px; overflow: hidden; box-shadow: 0 20px 40px rgba(0,20,0,0.2); }
+    .floating-buttons {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+    .float-btn {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      color: white;
+      border: none;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+    .float-btn:hover { transform: scale(1.1); }
+    .whatsapp-btn { background: #25D366; }
+    .chat-btn { background: #0d6efd; }
+    .chat-popup {
+      position: fixed;
+      bottom: 130px;
+      right: 30px;
+      width: 320px;
+      background: white;
+      border-radius: 30px 30px 30px 0;
+      box-shadow: 0 30px 50px rgba(0,30,10,0.3);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+      z-index: 9998;
+    }
+    .chat-header { background: #1e3c2c; color: white; padding: 1.2rem; font-weight: 600; }
+    .chat-body { padding: 1.5rem; background: #f9f7f2; }
+    .chat-footer { padding: 1rem; border-top: 1px solid #ddd; background: white; }
+    .btn-wa-chat { background: #25D366; color: white; border-radius: 50px; font-weight: 600; }
+    .nature-badge {
+      background: #c7a84b;
+      color: #1e3c2c;
+      font-weight: 600;
+      padding: 0.3rem 1.2rem;
+      border-radius: 40px;
+      display: inline-block;
+    }
+    .amenity-icon { font-size: 2.5rem; color: #c7a84b; }
+    footer { background: #0f261a; color: #ddd; }
+  </style>
+</head>
+<body>
+
+<!-- Floating WhatsApp & Chat Buttons -->
+<div class="floating-buttons">
+  <a href="https://wa.me/265888123456?text=Hello%20Thuchila%20Lodge!%20I'm%20interested%20in%20Cabins%20and%20Mkango%20Rock." target="_blank" class="float-btn whatsapp-btn" title="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+  <button class="float-btn chat-btn" id="chatToggleBtn" title="Live chat"><i class="bi bi-chat-dots"></i></button>
+</div>
+
+<!-- Chat Popup (online chat simulation) -->
+<div id="chatPopup" class="chat-popup">
+  <div class="chat-header d-flex justify-content-between align-items-center">
+    <span><i class="bi bi-chat-text me-2"></i> Thuchila Chat</span>
+    <button class="btn-close btn-close-white" id="closeChat" style="font-size: 0.8rem;"></button>
+  </div>
+  <div class="chat-body">
+    <p><strong>🇲🇼 Takulandirani!</strong> Ask about cabins, fish ponds, Mkango Rock or river wildlife.</p>
+    <p>Instant WhatsApp reply.</p>
+  </div>
+  <div class="chat-footer text-center">
+    <a href="https://wa.me/265888123456?text=Hi%20Thuchila%20Lodge!%20I'm%20on%20your%20website%20and%20would%20love%20to%20book%20a%20cabin." target="_blank" class="btn btn-wa-chat w-100"><i class="bi bi-whatsapp me-2"></i>Start WhatsApp chat</a>
+  </div>
+</div>
+
+<!-- NAVBAR (transparent) -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top" style="background: rgba(0,0,0,0.2); backdrop-filter: blur(5px);">
+  <div class="container">
+    <a class="navbar-brand fw-bold fs-3" href="#"><i class="bi bi-tree-fill me-2" style="color: #c7a84b;"></i>Thuchila Lodge</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#cabins">Cabins & amenities</a></li>
+        <li class="nav-item"><a class="nav-link" href="#mkango-rock">Mkango Rock</a></li>
+        <li class="nav-item"><a class="nav-link" href="#fishponds">Fish ponds</a></li>
+        <li class="nav-item"><a class="nav-link" href="#river-wildlife">River & wildlife</a></li>
+        <li class="nav-item"><a class="nav-link" href="#testimonials">Stories</a></li>
+        <li class="nav-item"><a class="nav-link" href="#map">Location</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO SECTION -->
+<section id="home" class="hero">
+  <div class="container">
+    <h1 class="display-1">Thuchila Lodge</h1>
+    <p class="lead mb-5">Phalombe · Malawi · Mkango Rock · Cabins · River · Wildlife</p>
+    <a href="#cabins" class="btn btn-outline-light btn-lg px-5 py-3 rounded-pill" style="border-width: 3px;">Explore the magic</a>
+  </div>
+</section>
+
+<!-- GALLERY SLIDESHOW (carousel) with all highlights -->
+<section id="gallery" class="py-5 bg-ivory">
+  <div class="container">
+    <h2 class="section-title">A glimpse of paradise</h2>
+    <div id="lodgeCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel">
+      <div class="carousel-indicators">
+        <button type="button" data-bs-target="#lodgeCarousel" data-bs-slide-to="0" class="active"></button>
+        <button type="button" data-bs-target="#lodgeCarousel" data-bs-slide-to="1"></button>
+        <button type="button" data-bs-target="#lodgeCarousel" data-bs-slide-to="2"></button>
+        <button type="button" data-bs-target="#lodgeCarousel" data-bs-slide-to="3"></button>
+        <button type="button" data-bs-target="#lodgeCarousel" data-bs-slide-to="4"></button>
+        <button type="button" data-bs-target="#lodgeCarousel" data-bs-slide-to="5"></button>
+      </div>
+      <div class="carousel-inner rounded-5 shadow-lg">
+        <div class="carousel-item active">
+          <img src="mulanje41.jpg" class="d-block w-100" alt="Cabin 1 and 2 exterior">
+        </div>
+        <div class="carousel-item">
+          <img src="Thuchila6.jpg" class="d-block w-100" alt="Mkango Rock formation">
+        </div>
+        <div class="carousel-item">
+          <img src="fishponds.jpg" class="d-block w-100" alt="Fish ponds with tilapia">
+        </div>
+        <div class="carousel-item">
+          <img src="images (4).jpeg" class="d-block w-100" alt="Thuchila river">
+        </div>
+        <div class="carousel-item">
+          <img src="pooltable.jpg" class="d-block w-100" alt="Pool table and bar">
+        </div>
+      </div>
+      <button class="carousel-control-prev" type="button" data-bs-target="#lodgeCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#lodgeCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+      </button>
+    </div>
+    <p class="text-muted mt-4 text-center"><i class="bi bi-geo-alt-fill me-1 text-success"></i> Real scenes: Cabins, Mkango Rock, fish ponds, river & wildlife.</p>
+  </div>
+</section>
+
+<!-- CABINS & AMENITIES SECTION (Cabin 1 & 2, restaurant, bar, pool table, mini amusement, multipurpose hall) -->
+<section id="cabins" class="py-5">
+  <div class="container">
+    <h2 class="section-title">Our Cabins & Amenities</h2>
+    <div class="row g-4">
+      <!-- Cabin 1 & 2 cards -->
+      <div class="col-md-6">
+        <div class="card-glass p-4 h-100">
+          <div class="d-flex align-items-center mb-3">
+            <i class="bi bi-house-door-fill amenity-icon me-3"></i>
+            <h3 class="mb-0">Cabin 1 · <span class="text-success">River Side</span></h3>
+          </div>
+          <p>Spacious en-suite cabin with private veranda . King bed, solar power, indoor fireplace. Ideal for couples.</p>
+          <span class="nature-badge"><i class="bi bi-stars"></i> private bathroom</span>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="card-glass p-4 h-100">
+          <div class="d-flex align-items-center mb-3">
+            <i class="bi bi-house-door-fill amenity-icon me-3"></i>
+            <h3 class="mb-0">Cabin 2 · <span class="text-success">Mkango Rock</span></h3>
+          </div>
+          <p>Family-sized cabin with two bedrooms, kitchenette,overlooking mkango rock that direct access to Thuchila River. Outdoor braai area, sleeps 4.</p>
+          <span class="nature-badge"><i class="bi bi-stars"></i> family</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Amenities grid -->
+    <div class="row mt-5 g-4">
+      <div class="col-sm-6 col-lg-3">
+        <div class="card-glass p-4 text-center">
+          <i class="bi bi-cup-straw fs-1" style="color:#c7a84b;"></i>
+          <h5 class="mt-3">Restaurant & Bar</h5>
+          <p class="small">Local & international dishes. Fully stocked bar with Malawi gin.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="card-glass p-4 text-center">
+          <i class="bi bi-dice-6 fs-1" style="color:#c7a84b;"></i>
+          <h5 class="mt-3">Pool table & games</h5>
+          <p class="small">Professional pool, darts, board games – fun for all ages.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="card-glass p-4 text-center">
+          <i class="bi bi-easel fs-1" style="color:#c7a84b;"></i>
+          <h5 class="mt-3">Multipurpose Hall</h5>
+          <p class="small">Seats up to 80. Perfect for weddings, workshops, events.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="card-glass p-4 text-center">
+          <i class="bi bi-emoji-smile fs-1" style="color:#c7a84b;"></i>
+          <h5 class="mt-3">Mini amusement</h5>
+          <p class="small">Table tennis & outdoor chess – fun for kids and adults.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MKANGO ROCK (lion rock) section -->
+<section id="mkango-rock" class="py-5 bg-ivory">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <h2 class="section-title">Mkango Rock · The lion that guards the valley</h2>
+        <p class="lead">A spectacular granite formation that naturally resembles a resting lion – sacred to the local community.</p>
+        <p>Just a 10-minute walk from the cabins, <strong>Mkango Rock</strong> offers panoramic views of the Phalombe plain and the Mulanje massif. Guests often hike at sunrise to see the rock glow orange. Local guides share legends of the lion spirit.</p>
+        <div class="d-flex mt-4">
+          <span class="nature-badge me-2"><i class="bi bi-sunrise"></i> sunrise hike</span>
+          <span class="nature-badge"><i class="bi bi-camera"></i> photo hotspot</span>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <img src="Thuchila6.jpg" class="img-fluid rounded-5 shadow" alt="Mkango Rock lion shape">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FISH PONDS SECTION -->
+<section id="fishponds" class="py-5">
+  <div class="container">
+    <div class="row align-items-center g-5 flex-row-reverse">
+      <div class="col-lg-6">
+        <h2 class="section-title">Fresh fish ponds · catch & dine</h2>
+        <p>We operate <strong>five fish ponds</strong> stocked with tilapia (chambo) and catfish. Guests can watch feeding sessions or even catch their own supper – our chefs will prepare it with local herbs.</p>
+        <p>It's a sustainable project that supports the lodge and nearby communities. Children love feeding the fish!</p>
+        <ul class="list-unstyled mt-4">
+          <li><i class="bi bi-check-circle-fill text-success me-2"></i> Tilapia (Oreochromis)</li>
+          <li><i class="bi bi-check-circle-fill text-success me-2"></i> African catfish (Clarias)</li>
+          <li><i class="bi bi-check-circle-fill text-success me-2"></i> Guided pond tours</li>
+        </ul>
+      </div>
+      <div class="col-lg-6">
+        <img src="images (5).jpeg" class="img-fluid rounded-5 shadow" alt="Fish ponds">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RIVER & WILDLIFE SECTION (original) -->
+<section id="river-wildlife" class="py-5 bg-ivory">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-6">
+        <h2 class="section-title">Where the Thuchila River flows</h2>
+        <p class="lead fs-4" style="color: #1e3c2c;">Listen to the water, breathe the wild.</p>
+        <p>The <strong>Thuchila River</strong> borders our lodge, offering crystal-clear pools and the constant music of flowing water. Guests can swim in natural rock pools, picnic on granite boulders, and watch wildlife gather at dawn.</p>
+        <div class="row mt-4">
+          <div class="col-6">
+            <span class="nature-badge"><i class="bi bi-droplet me-2"></i>perennial river</span>
+          </div>
+          <div class="col-6">
+            <span class="nature-badge"><i class="bi bi-camera me-2"></i>hide nearby</span>
+          </div>
+        </div>
+        <h4 class="mt-5 mb-3"><i class="bi bi-paw-fill me-2" style="color: #c7a84b;"></i>Natural animals you might meet</h4>
+        <div class="row">
+          <div class="col-6">
+            <ul class="list-unstyled">
+              <li><i class="bi bi-check-circle-fill text-success me-2"></i>Yellow baboons</li>
+              <li><i class="bi bi-check-circle-fill text-success me-2"></i>Vervet monkeys</li>
+              <li><i class="bi bi-check-circle-fill text-success me-2"></i>Bushbuck & duikers</li>
+              <li><i class="bi bi-check-circle-fill text-success me-2"></i>African fish eagle</li>
+            </ul>
+          </div>
+          <div class="col-6">
+            <ul class="list-unstyled">
+              <li><i class="bi bi-check-circle-fill text-success me-2"></i>Nile crocodile (downstream)</li>
+              <li><i class="bi bi-check-circle-fill text-success me-2"></i>Giant kingfisher</li>
+              <li><i class="bi bi-check-circle-fill text-success me-2"></i>Monitor lizards</li>
+              <li><i class="bi bi-check-circle-fill text-success me-2"></i>Leopard (rare, at night)</li>
+            </ul>
+          </div>
+        </div>
+        <a href="#" class="btn btn-outline-success mt-3 rounded-pill px-5"><i class="bi bi-binoculars me-2"></i>Wildlife guide</a>
+      </div>
+      <div class="col-lg-6">
+        <div class="row g-3">
+          <div class="col-6"><img src="Hippopotamus-open-mouth-teeth-Okavango-Delta-Botswana-Africa-hippos.jpg" class="img-fluid rounded-5 shadow" alt="Hippo in river"></div>
+          <div class="col-6"><img src="bird.jpg" class="img-fluid rounded-5 shadow" alt="Malawi bird"></div>
+          <div class="col-6"><img src="baboos.jpg" class="img-fluid rounded-5 shadow" alt="Baboon family"></div>
+          <div class="col-6"><img src="images (8).jpeg" class="img-fluid rounded-5 shadow" alt="Thuchila waterfall"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS (customer stories) with new details -->
+<section id="testimonials" class="py-5">
+  <div class="container">
+    <h2 class="section-title">Whispers from our guests</h2>
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+      <div class="col">
+        <div class="testimonial-card h-100">
+          <i class="bi bi-quote display-1" style="color: #c7a84b; opacity: 0.3;"></i>
+          <p class="fw-light fs-5">"Stayed in Cabin 2 – kids loved feeding fish in the ponds and we hiked Mkango Rock at sunrise. The river swim was refreshing. Perfect family getaway!"</p>
+          <div class="d-flex align-items-center mt-4">
+            <img src="https://randomuser.me/api/portraits/women/44.jpg" class="rounded-circle me-3" width="50" alt="">
+            <div><strong>Linda & Mike</strong><br><span class="text-muted">🇬🇧 UK</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="testimonial-card h-100">
+          <i class="bi bi-quote display-1" style="color: #c7a84b; opacity: 0.3;"></i>
+          <p class="fw-light fs-5">"Cabin 2 was romantic with the rock view. We enjoyed the bar, pool table, and the restaurant's fresh chambo from their own ponds. Unforgettable."</p>
+          <div class="d-flex align-items-center mt-4">
+            <img src="https://randomuser.me/api/portraits/men/32.jpg" class="rounded-circle me-3" width="50" alt="">
+            <div><strong>Chisomo Banda</strong><br><span class="text-muted">🇲🇼 Malawi</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="testimonial-card h-100">
+          <i class="bi bi-quote display-1" style="color: #c7a84b; opacity: 0.3;"></i>
+          <p class="fw-light fs-5">"We held a workshop in the multipurpose hall – great facilities. The team bonded over fishing and the mini-amusement area. Mkango Rock is breathtaking."</p>
+          <div class="d-flex align-items-center mt-4">
+            <img src="https://randomuser.me/api/portraits/women/68.jpg" class="rounded-circle me-3" width="50" alt="">
+            <div><strong>Marlene & Klaus</strong><br><span class="text-muted">🇩🇪 Germany</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GOOGLE MAP + LOCATION CARD -->
+<section id="map" class="py-5 bg-ivory">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-5 mb-4">
+        <h2 class="section-title">Find us in Phalombe</h2>
+        <div class="card-glass p-4">
+          <p><i class="bi bi-pin-map-fill me-2" style="color: #c7a84b;"></i> <strong>Thuchila Lodge</strong><br>Phalombe district, Southern Region, Malawi</p>
+          <p><i class="bi bi-telephone-fill me-2"></i> +265 888 123 456 · <i class="bi bi-envelope-fill ms-2 me-2"></i> info@thuchilalodge.mw</p>
+          <p><i class="bi bi-car-front-fill me-2"></i> 25 km from Phalombe town, accessible by 4x2 (dry) or 4x4 (rainy).</p>
+          <p class="mb-0"><i class="bi bi-geo-alt-fill me-2"></i> Near Mkango Rock & Thuchila River</p>
+          <hr>
+          <a href="https://wa.me/265888123456?text=Hello%2C%20I%20need%20directions%20to%20Thuchila%20Lodge%20and%20info%20on%20Cabins" target="_blank" class="btn btn-success rounded-pill w-100 py-3"><i class="bi bi-whatsapp me-2"></i>Get directions via WhatsApp</a>
+        </div>
+      </div>
+      <div class="col-lg-7">
+        <div class="map-container">
+          <!-- Google Maps embed with lodge + rock -->
+          <iframe src="https://www.google.com/maps?q=Thuchila+tourist+lodge+Phalombe+Malawi&output=embed" width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+        <p class="text-muted mt-3"><i class="bi bi-info-circle"></i> Exact location – zoom to see Mkango Rock area and river.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER with social links -->
+<footer class="py-5">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-6">
+        <h4 class="text-white"><i class="bi bi-tree-fill me-2" style="color: #c7a84b;"></i>Thuchila Lodge</h4>
+        <p class="text-white-50">Cabins, Mkango Rock, fish ponds, river & wildlife – authentic Malawi.</p>
+        <div class="d-flex gap-3 fs-4">
+          <a href="#" class="text-white-50"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="text-white-50"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="text-white-50"><i class="bi bi-twitter-x"></i></a>
+          <a href="#" class="text-white-50"><i class="bi bi-tripadvisor"></i></a>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <h5 class="text-white">Explore</h5>
+        <ul class="list-unstyled text-white-50">
+          <li><a href="#cabins" class="text-white-50 text-decoration-none">Cabins & amenities</a></li>
+          <li><a href="#mkango-rock" class="text-white-50 text-decoration-none">Mkango Rock</a></li>
+          <li><a href="#fishponds" class="text-white-50 text-decoration-none">Fish ponds</a></li>
+          <li><a href="#river-wildlife" class="text-white-50 text-decoration-none">River & wildlife</a></li>
+        </ul>
+      </div>
+      <div class="col-md-3">
+        <h5 class="text-white">Contact</h5>
+        <ul class="list-unstyled text-white-50">
+          <li><i class="bi bi-whatsapp me-2"></i>+265 888 123 456</li>
+          <li><i class="bi bi-envelope me-2"></i>bookings@thuchilalodge.mw</li>
+        </ul>
+      </div>
+    </div>
+    <hr class="text-white-50">
+    <div class="text-center text-white-50 small">© 2026 Thuchila Lodge — Phalombe, Malawi. All imagery inspired by real location.</div>
+  </div>
+</footer>
+
+<!-- Bootstrap JS & Popper -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Custom chat popup script -->
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const chatToggle = document.getElementById('chatToggleBtn');
+    const chatPopup = document.getElementById('chatPopup');
+    const closeChat = document.getElementById('closeChat');
+
+    chatToggle.addEventListener('click', function(e) {
+      e.stopPropagation();
+      chatPopup.style.display = chatPopup.style.display === 'flex' ? 'none' : 'flex';
+    });
+
+    closeChat.addEventListener('click', function() {
+      chatPopup.style.display = 'none';
+    });
+
+    window.addEventListener('click', function(e) {
+      if (!chatPopup.contains(e.target) && e.target !== chatToggle && !chatToggle.contains(e.target)) {
+        chatPopup.style.display = 'none';
+      }
+    });
+  });
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  @media (max-width: 768px) { .hero h1 { font-size: 3rem; } }
+</style>
+</body>
+</html>
